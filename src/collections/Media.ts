@@ -1,6 +1,11 @@
+import path from 'path'
 import type { CollectionConfig } from 'payload'
+import { fileURLToPath } from 'url'
 
 import { anyone, loggedIn } from '../access'
+
+// Uploads are stored in <project>/media (git-ignored).
+const mediaDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../media')
 
 export const Media: CollectionConfig = {
   slug: 'media',
@@ -17,7 +22,7 @@ export const Media: CollectionConfig = {
     { name: 'credit', type: 'text', admin: { description: 'Optional photographer or source.' } },
   ],
   upload: {
-    staticDir: '../media',
+    staticDir: mediaDir,
     mimeTypes: ['image/*', 'application/pdf', 'video/mp4'],
     focalPoint: true,
     imageSizes: [
