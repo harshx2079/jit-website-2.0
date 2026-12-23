@@ -48,6 +48,8 @@ export default buildConfig({
     // Locally (no token) they stay in the project's media folder.
     vercelBlobStorage({
       enabled: Boolean(process.env.BLOB_READ_WRITE_TOKEN),
+      // Keep the same database columns with or without Blob, so one set of migrations fits both.
+      alwaysInsertFields: true,
       collections: { media: true },
       token: process.env.BLOB_READ_WRITE_TOKEN,
     }),
