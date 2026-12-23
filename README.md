@@ -18,6 +18,10 @@ The seed loads the starting content: photos and logos from `src/seed/media`, the
 
 Production: `npm run build && npm run start`. Pending migrations run automatically when the production server starts.
 
+### Deploying on Vercel
+
+The project is ready for Vercel. It needs a Postgres database connected to the project (Storage → Neon; it sets `DATABASE_URL`) and a Blob store (it sets `BLOB_READ_WRITE_TOKEN`, used for uploaded photos), plus `PAYLOAD_SECRET` and `LEGACY_SITE_URL` in the project's environment variables. Each deployment runs `npm run vercel-build`: migrations, then the seed (which only fills empty content), then the build. After the first deployment, open `/admin` to create the first administrator account.
+
 ## Where content lives in the admin
 
 | Admin section | What it controls |
