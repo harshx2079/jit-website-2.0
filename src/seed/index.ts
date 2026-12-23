@@ -18,12 +18,28 @@ import path from 'path'
 import { getPayload, type Payload } from 'payload'
 import { fileURLToPath } from 'url'
 
+import { list } from '@vercel/blob'
+
 import * as content from './content'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
-const context = { disableRevalidate: true }
+// Payload keeps per-request state (including the file being uploaded) on the
+// context object, so every call gets its own copy.
+const ctx = () => ({ disableRevalidate: true })
 const force = process.env.SEED_FORCE === '1'
 const MEDIA_FILE = /^[\w-]+\.(jpe?g|png|webp)$/i
+
+/** Whether the original file exists in Vercel Blob (always true when storing locally). */
+async function fileStored(filename: string) {
+  const token = process.env.BLOB_READ_WRITE_TOKEN
+  if (!token) return true
+  try {
+    const { blobs } = await list({ prefix: filename, limit: 5, token })
+    return blobs.some((b) => b.pathname === filename)
+  } catch {
+    return true
+  }
+}
 
 /** Upload each seed photo once; returns file name → media id. */
 async function seedMedia(payload: Payload) {
@@ -31,16 +47,22 @@ async function seedMedia(payload: Payload) {
   for (const [file, meta] of Object.entries(content.media)) {
     const [alt, focalY] = Array.isArray(meta) ? meta : [meta, 50]
     const existing = await payload.find({ collection: 'media', where: { filename: { equals: file } }, limit: 1, depth: 0 })
+    const filePath = path.resolve(dirname, 'media', file)
     if (existing.docs[0]) {
-      ids.set(file, existing.docs[0].id)
+      const doc = existing.docs[0]
+      ids.set(file, doc.id)
+      // Re-upload a seed file whose stored copy has gone missing.
+      if (fs.existsSync(filePath) && !(await fileStored(file))) {
+        await payload.update({ collection: 'media', id: doc.id, data: {}, filePath, overwriteExistingFiles: true, context: ctx() })
+        payload.logger.info(`media: ${file} re-uploaded`)
+      }
       continue
     }
-    const filePath = path.resolve(dirname, 'media', file)
     if (!fs.existsSync(filePath)) {
       payload.logger.warn(`media: ${file} not found, skipped`)
       continue
     }
-    const doc = await payload.create({ collection: 'media', data: { alt, focalX: 50, focalY }, filePath, context })
+    const doc = await payload.create({ collection: 'media', data: { alt, focalX: 50, focalY }, filePath, context: ctx() })
     ids.set(file, doc.id)
   }
   payload.logger.info(`media: ${ids.size} ready`)
@@ -67,10 +89,10 @@ async function upsert(
     const existing = await payload.find({ collection, where: { [key]: { equals: data[key] } }, limit: 1, depth: 0, draft: true })
     const body = collection === 'events' ? { ...data, _status: 'published' } : data
     if (existing.docs[0]) {
-      if (force) await payload.update({ collection, id: existing.docs[0].id, data: body as never, context })
+      if (force) await payload.update({ collection, id: existing.docs[0].id, data: body as never, context: ctx() })
       continue
     }
-    await payload.create({ collection, data: body as never, context })
+    await payload.create({ collection, data: body as never, context: ctx() })
   }
   payload.logger.info(`${collection}: ${docs.length} ready`)
 }
@@ -86,7 +108,7 @@ async function seedGlobal(
     payload.logger.info(`${slug}: already has content, left unchanged`)
     return
   }
-  await payload.updateGlobal({ slug, data: data as never, context })
+  await payload.updateGlobal({ slug, data: data as never, context: ctx() })
   payload.logger.info(`${slug}: seeded`)
 }
 
