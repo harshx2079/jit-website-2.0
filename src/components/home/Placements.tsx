@@ -9,6 +9,7 @@ import { CountUp } from '../ui/CountUp'
 import { Icon } from '../ui/Icon'
 import { Photo } from '../ui/Photo'
 import { Reveal, RevealItem } from '../ui/Reveal'
+import { SectionHeading } from '../ui/SectionHeading'
 import { SmartLink } from '../ui/SmartLink'
 
 /** Only verified statistics are shown; everything else here is editorial content. */
@@ -22,11 +23,12 @@ export function Placements({ data }: { data: NonNullable<Homepage['placements']>
   if (!data.heading && !stats.length && !highlights.length) return null
 
   return (
-    <section className="bg-warm py-20 lg:py-28" aria-labelledby="placements-heading">
-      <div className="container-site grid gap-12 lg:grid-cols-12 lg:gap-14">
+    <section className="section-y relative bg-warm" aria-labelledby="placements-heading">
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-white to-warm" />
+      <div className="container-site relative grid gap-12 lg:grid-cols-12 lg:gap-14">
         <Reveal className="relative lg:col-span-5">
           <RevealItem>
-            <Photo media={data.image} sizes="(min-width:1024px) 40vw, 100vw" className="aspect-[4/5] rounded-[26px] shadow-lift max-lg:aspect-[16/11]" />
+            <Photo media={data.image} sizes="(min-width:1024px) 40vw, 100vw" className="aspect-[4/5] rounded-[28px] shadow-lift max-lg:aspect-[16/11]" />
           </RevealItem>
           {story && (
             <RevealItem className="relative -mt-24 ml-6 max-w-sm rounded-2xl bg-white p-6 shadow-lift sm:ml-10 lg:-mr-10">
@@ -46,21 +48,11 @@ export function Placements({ data }: { data: NonNullable<Homepage['placements']>
         </Reveal>
 
         <Reveal className="lg:col-span-7 lg:pt-6">
-          {data.eyebrow && <RevealItem><p className="eyebrow">{data.eyebrow}</p></RevealItem>}
-          <RevealItem>
-            <h2 id="placements-heading" className="mt-3 max-w-xl text-[2rem] leading-[1.1] font-extrabold md:text-[2.5rem]">
-              {data.heading}
-            </h2>
-          </RevealItem>
-          {data.intro && (
-            <RevealItem>
-              <p className="mt-5 max-w-xl leading-relaxed text-ink/75">{data.intro}</p>
-            </RevealItem>
-          )}
+          <SectionHeading id="placements-heading" eyebrow={data.eyebrow} heading={data.heading} intro={data.intro} />
 
           {stats.length > 0 && (
             <RevealItem>
-              <dl className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-4">
+              <dl className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-card border border-line bg-line shadow-soft sm:grid-cols-4">
                 {stats.map((s) => (
                   <div key={s.id ?? s.label} className="flex flex-col bg-white p-5">
                     <dt className="order-2 mt-1 text-[0.8rem] leading-snug text-muted">{s.label}</dt>

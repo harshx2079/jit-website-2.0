@@ -13,7 +13,13 @@ export async function SiteFooter() {
   const year = new Date().getFullYear()
 
   return (
-    <footer className="relative overflow-hidden bg-navy-900 text-white/75">
+    <footer className="bg-mesh grain relative overflow-hidden bg-navy-900 text-white/75">
+      <p
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 bottom-[-0.18em] text-center font-display text-[clamp(5rem,19vw,17rem)] leading-none font-extrabold tracking-[-0.05em] text-white/[0.035] select-none"
+      >
+        JYOTHY
+      </p>
       <div aria-hidden className="pointer-events-none absolute -top-40 -right-40 size-[520px] rounded-full bg-[radial-gradient(circle,rgba(33,168,220,0.14),transparent_65%)]" />
       <div className="container-site relative grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-12 lg:gap-8 lg:py-20">
         <div className="lg:col-span-3">
@@ -123,7 +129,7 @@ export async function SiteFooter() {
             <ul className="flex flex-wrap gap-x-6 gap-y-2">
               {footer.legalLinks!.map((l) => (
                 <li key={l.id ?? l.url}>
-                  <SmartLink href={l.url} newTab={l.newTab} className="hover:text-white">
+                  <SmartLink href={l.url} newTab={l.newTab} className="link-underline hover:text-white">
                     {l.label}
                   </SmartLink>
                 </li>
@@ -148,7 +154,7 @@ function FooterColumn({ title, children, className }: { title: string; children:
 function FooterLink({ href, newTab, children }: { href?: string | null; newTab?: boolean | null; children: React.ReactNode }) {
   return (
     <SmartLink href={href} newTab={newTab} className="group inline-flex items-center gap-1 transition-colors hover:text-white">
-      {children}
+      <span className="link-underline">{children}</span>
       <ArrowUpRight className="size-3 -translate-x-1 opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100" aria-hidden />
     </SmartLink>
   )

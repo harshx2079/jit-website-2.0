@@ -11,20 +11,10 @@ export function AboutSection({ data }: { data: NonNullable<Homepage['about']> })
   if (data.enabled === false) return null
   const images = asImages(data.images)
   return (
-    <section className="relative overflow-hidden py-20 lg:py-28" aria-labelledby="about-heading">
+    <section className="section-y relative overflow-hidden bg-white" aria-labelledby="about-heading">
       <div className="container-site grid items-center gap-14 lg:grid-cols-12 lg:gap-10">
         <Reveal className="lg:col-span-5">
-          <SectionHeading eyebrow={data.eyebrow} heading={null} />
-          <RevealItem>
-            <h2 id="about-heading" className="mt-3 text-[2.1rem] leading-[1.08] font-extrabold md:text-[2.7rem]">
-              {data.heading}
-            </h2>
-          </RevealItem>
-          {data.body && (
-            <RevealItem>
-              <p className="mt-6 text-[1.06rem] leading-relaxed text-ink/80">{data.body}</p>
-            </RevealItem>
-          )}
+          <SectionHeading id="about-heading" eyebrow={data.eyebrow} heading={data.heading} intro={data.body} />
           {(data.strengths?.length ?? 0) > 0 && (
             <RevealItem>
               <ul className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-line">

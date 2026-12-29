@@ -6,6 +6,7 @@ import { fileUrl } from '@/lib/media'
 import { Button, buttonClass } from '../ui/Button'
 import { Photo } from '../ui/Photo'
 import { Reveal, RevealItem } from '../ui/Reveal'
+import { SectionHeading } from '../ui/SectionHeading'
 import { SmartLink } from '../ui/SmartLink'
 
 export function AdmissionsCta({ data }: { data: NonNullable<Homepage['admissions']> }) {
@@ -13,23 +14,13 @@ export function AdmissionsCta({ data }: { data: NonNullable<Homepage['admissions
   const prospectusUrl = fileUrl(data.prospectus?.file) || data.prospectus?.url
   return (
     <section className="px-3 pb-3 sm:px-5 sm:pb-5" aria-labelledby="admissions-heading">
-      <div className="relative isolate overflow-hidden rounded-[28px] bg-navy text-white">
+      <div className="grain relative isolate overflow-hidden rounded-[28px] bg-navy text-white">
         <Photo media={data.image} sizes="100vw" className="absolute inset-0 -z-20 opacity-90" />
         <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(100deg,rgba(10,29,51,0.97)_0%,rgba(16,43,73,0.9)_42%,rgba(16,43,73,0.45)_75%,rgba(16,43,73,0.25)_100%)]" />
         <div aria-hidden className="absolute -bottom-24 -left-24 -z-10 size-80 rounded-full border-[40px] border-orange/15" />
-        <Reveal className="container-site py-20 lg:py-24">
+        <Reveal className="container-site section-y relative">
           <div className="max-w-2xl">
-            {data.eyebrow && <RevealItem><p className="eyebrow">{data.eyebrow}</p></RevealItem>}
-            <RevealItem>
-              <h2 id="admissions-heading" className="mt-4 text-[2.2rem] leading-[1.06] font-extrabold text-white md:text-[3.1rem]">
-                {data.heading}
-              </h2>
-            </RevealItem>
-            {data.body && (
-              <RevealItem>
-                <p className="mt-5 max-w-xl text-[1.06rem] leading-relaxed text-white/80">{data.body}</p>
-              </RevealItem>
-            )}
+            <SectionHeading id="admissions-heading" eyebrow={data.eyebrow} heading={data.heading} intro={data.body} invert size="display" />
             <RevealItem className="mt-9 flex flex-wrap gap-3">
               {data.applyCta?.url && (
                 <Button href={data.applyCta.url} newTab={data.applyCta.newTab}>

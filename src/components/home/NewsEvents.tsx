@@ -5,6 +5,7 @@ import { formatDate } from '@/lib/utils'
 
 import { Photo } from '../ui/Photo'
 import { Reveal, RevealItem } from '../ui/Reveal'
+import { SectionHeading } from '../ui/SectionHeading'
 import { SmartLink } from '../ui/SmartLink'
 
 export const categoryLabel: Record<string, string> = {
@@ -25,23 +26,20 @@ export function NewsEvents({ data, events }: { data: NonNullable<Homepage['news'
   const rest = events.filter((_, i) => i !== featuredIndex)
 
   return (
-    <section className="py-20 lg:py-28" aria-labelledby="news-heading">
+    <section className="section-y bg-white" aria-labelledby="news-heading">
       <div className="container-site">
-        <Reveal className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            {data.eyebrow && <RevealItem><p className="eyebrow">{data.eyebrow}</p></RevealItem>}
-            <RevealItem>
-              <h2 id="news-heading" className="mt-3 text-[2rem] leading-tight font-extrabold md:text-[2.4rem]">
-                {data.heading}
-              </h2>
-            </RevealItem>
-          </div>
-          <RevealItem>
-            <SmartLink href="/events" className="group inline-flex items-center gap-1.5 font-display text-sm font-semibold text-orange-600 hover:text-orange">
-              All news & events
-              <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden />
-            </SmartLink>
-          </RevealItem>
+        <Reveal>
+          <SectionHeading
+            id="news-heading"
+            eyebrow={data.eyebrow}
+            heading={data.heading}
+            action={
+              <SmartLink href="/events" className="link-underline group inline-flex items-center gap-1.5 font-display text-sm font-semibold text-orange-600 hover:text-orange">
+                All news & events
+                <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden />
+              </SmartLink>
+            }
+          />
         </Reveal>
 
         <div className="mt-10 grid gap-8 lg:grid-cols-12">
@@ -53,6 +51,7 @@ export function NewsEvents({ data, events }: { data: NonNullable<Homepage['news'
                     media={featured.image}
                     sizes="(min-width:1024px) 56vw, 100vw"
                     className="aspect-[16/10]"
+                    mark="JIT"
                     imgClassName="transition-transform duration-[1.2s] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-105"
                   />
                 </div>
@@ -78,7 +77,7 @@ export function NewsEvents({ data, events }: { data: NonNullable<Homepage['news'
                         media={e.image}
                         sizes="160px"
                         className="aspect-[4/3]"
-                        tone="warm"
+                        mark="JIT"
                         imgClassName="transition-transform duration-700 group-hover:scale-105"
                       />
                     </div>

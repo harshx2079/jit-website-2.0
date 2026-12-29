@@ -19,6 +19,10 @@
 
   --shadow-soft: 0 1px 2px rgb(16 43 73 / 0.04), 0 8px 24px -12px rgb(16 43 73 / 0.12);
   --shadow-lift: 0 2px 4px rgb(16 43 73 / 0.05), 0 18px 40px -18px rgb(16 43 73 / 0.25);
+  --shadow-glow: 0 0 0 1px rgb(245 130 32 / 0.25), 0 18px 48px -16px rgb(245 130 32 / 0.45);
+
+  /* One card radius for the whole site: rounded-card */
+  --radius-card: 1.25rem;
 
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -77,6 +81,25 @@
   }
 }
 
+/* One vertical rhythm for every homepage section: 64px phones, 96px tablets, 128px desktops. */
+@utility section-y {
+  padding-block: 4rem;
+  @media (width >= 768px) {
+    padding-block: 6rem;
+  }
+  @media (width >= 1024px) {
+    padding-block: 8rem;
+  }
+}
+
+/* One heading scale for section titles; heading-display is the larger call-to-action size. */
+@utility heading-section {
+  @apply font-display text-[2rem] leading-[1.08] font-extrabold tracking-[-0.025em] md:text-[2.6rem];
+}
+@utility heading-display {
+  @apply font-display text-[2.3rem] leading-[1.04] font-extrabold tracking-[-0.03em] md:text-[3.2rem];
+}
+
 @utility eyebrow {
   @apply font-display text-[0.78rem] font-bold tracking-[0.12em] text-orange uppercase;
 }
@@ -100,6 +123,64 @@
 @media (prefers-reduced-motion: reduce) {
   .ticker-track {
     animation: none;
+  }
+}
+
+/* Dark sections: a slow-moving gradient mesh in brand blues, CSS only. */
+@keyframes mesh-drift {
+  0% {
+    background-position: 0% 0%, 100% 0%, 50% 100%;
+  }
+  100% {
+    background-position: 30% 20%, 70% 30%, 40% 70%;
+  }
+}
+@utility bg-mesh {
+  background-image:
+    radial-gradient(40% 55% at 15% 20%, rgb(33 168 220 / 0.16), transparent 70%),
+    radial-gradient(35% 45% at 85% 15%, rgb(22 58 96 / 0.9), transparent 70%),
+    radial-gradient(45% 50% at 60% 95%, rgb(245 130 32 / 0.08), transparent 70%);
+  background-size: 160% 160%;
+  animation: mesh-drift 28s ease-in-out infinite alternate;
+}
+
+/* Fine film grain over dark sections so flat navy feels printed, not flat. */
+@utility grain {
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.07;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+/* Blurred brand-colour orbs that drift slowly. */
+@keyframes orb-float {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(40px, 30px, 0) scale(1.08);
+  }
+}
+@utility orb {
+  animation: orb-float 16s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+/* Underline that draws in from the left on hover and keyboard focus. */
+@utility link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 1px;
+  transition: background-size 0.45s var(--ease-out-soft);
+  &:hover,
+  &:focus-visible {
+    background-size: 100% 1px;
   }
 }
 

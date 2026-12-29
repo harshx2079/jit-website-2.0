@@ -12,6 +12,7 @@ import { cn } from '@/lib/utils'
 import { Icon } from '../ui/Icon'
 import { PhotoFallback } from '../ui/Photo'
 import { Reveal, RevealItem } from '../ui/Reveal'
+import { SectionHeading } from '../ui/SectionHeading'
 import { SmartLink } from '../ui/SmartLink'
 
 type Data = NonNullable<Homepage['campusLife']>
@@ -36,19 +37,9 @@ export function CampusLife({ data }: { data: Data }) {
 
   return (
     <section ref={ref} className="relative overflow-hidden bg-white" aria-labelledby="campus-heading">
-      <div className="container-site grid min-h-[600px] items-center gap-10 py-20 lg:grid-cols-12 lg:py-24">
+      <div className="container-site section-y grid min-h-[600px] items-center gap-10 lg:grid-cols-12">
         <Reveal className="relative z-10 lg:col-span-6 xl:col-span-6">
-          {data.eyebrow && <RevealItem><p className="eyebrow">{data.eyebrow}</p></RevealItem>}
-          <RevealItem>
-            <h2 id="campus-heading" className="mt-3 max-w-md text-[2rem] leading-[1.1] font-extrabold md:text-[2.4rem]">
-              {data.heading}
-            </h2>
-          </RevealItem>
-          {data.intro && (
-            <RevealItem>
-              <p className="mt-5 max-w-md leading-relaxed text-ink/75">{data.intro}</p>
-            </RevealItem>
-          )}
+          <SectionHeading id="campus-heading" eyebrow={data.eyebrow} heading={data.heading} intro={data.intro} className="max-w-md" />
           {items.length > 0 && (
             <ul className="mt-9 grid grid-cols-2 gap-3 sm:grid-cols-3" onMouseLeave={() => setActive(null)}>
               {items.map((it, i) => (
@@ -59,7 +50,7 @@ export function CampusLife({ data }: { data: Data }) {
                     onFocus={() => setActive(i)}
                     onBlur={() => setActive(null)}
                     className={cn(
-                      'group flex h-full flex-col items-center gap-2.5 rounded-2xl border border-line bg-white px-3 py-5 text-center shadow-soft transition-all duration-500 ease-[cubic-bezier(.22,1,.36,1)] hover:-translate-y-1 hover:border-orange/40 hover:shadow-lift',
+                      'group flex h-full flex-col items-center gap-2.5 rounded-card border border-line bg-white px-3 py-5 text-center shadow-soft transition-all duration-500 ease-[cubic-bezier(.22,1,.36,1)] hover:-translate-y-1 hover:border-orange/40 hover:shadow-lift',
                       active === i && 'border-orange/40',
                     )}
                   >

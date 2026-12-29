@@ -4,31 +4,29 @@ import type { Homepage, Program } from '@/payload-types'
 
 import { Icon } from '../ui/Icon'
 import { Reveal, RevealItem } from '../ui/Reveal'
+import { SectionHeading } from '../ui/SectionHeading'
 import { SmartLink } from '../ui/SmartLink'
 
 export function ProgramsSection({ data, programs }: { data: NonNullable<Homepage['programs']>; programs: Program[] }) {
   if (data.enabled === false || !programs.length) return null
   return (
-    <section className="pb-20 lg:pb-28" aria-labelledby="programs-heading">
+    <section className="section-y relative bg-warm" aria-labelledby="programs-heading">
       <div className="container-site">
-        <div className="border-t border-line pt-14">
-          <Reveal className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              {data.eyebrow && <RevealItem><p className="eyebrow">{data.eyebrow}</p></RevealItem>}
-              <RevealItem>
-                <h2 id="programs-heading" className="mt-3 text-[2rem] leading-tight font-extrabold md:text-[2.4rem]">
-                  {data.heading}
-                </h2>
-              </RevealItem>
-            </div>
-            {data.viewAll?.url && (
-              <RevealItem>
-                <SmartLink href={data.viewAll.url} className="group inline-flex items-center gap-1.5 font-display text-sm font-semibold text-orange-600 hover:text-orange">
-                  {data.viewAll.label || 'View All Programs'}
-                  <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden />
-                </SmartLink>
-              </RevealItem>
-            )}
+        <div>
+          <Reveal>
+            <SectionHeading
+              id="programs-heading"
+              eyebrow={data.eyebrow}
+              heading={data.heading}
+              action={
+                data.viewAll?.url ? (
+                  <SmartLink href={data.viewAll.url} className="link-underline group inline-flex items-center gap-1.5 font-display text-sm font-semibold text-orange-600 hover:text-orange">
+                    {data.viewAll.label || 'View All Programs'}
+                    <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden />
+                  </SmartLink>
+                ) : null
+              }
+            />
           </Reveal>
 
           <Reveal as="ul" className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5" stagger={0.08}>
@@ -36,7 +34,7 @@ export function ProgramsSection({ data, programs }: { data: NonNullable<Homepage
               <RevealItem as="li" key={p.id}>
                 <SmartLink
                   href={p.url}
-                  className="group relative flex h-full items-center gap-4 overflow-hidden rounded-2xl border border-line bg-white p-5 pr-14 xl:p-6 xl:pr-14 transition-all duration-500 ease-[cubic-bezier(.22,1,.36,1)] hover:-translate-y-1 hover:border-orange/30 hover:shadow-lift"
+                  className="group relative flex h-full items-center gap-4 overflow-hidden rounded-card border border-line bg-white p-5 pr-14 xl:p-6 xl:pr-14 transition-all duration-500 ease-[cubic-bezier(.22,1,.36,1)] hover:-translate-y-1 hover:border-orange/30 hover:shadow-lift"
                 >
                   <span aria-hidden className="absolute inset-x-0 bottom-0 h-[3px] origin-left scale-x-0 bg-orange transition-transform duration-500 group-hover:scale-x-100" />
                   <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-orange-50 text-orange transition-colors duration-500 group-hover:bg-orange group-hover:text-white">
