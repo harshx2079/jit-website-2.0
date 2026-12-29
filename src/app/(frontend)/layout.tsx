@@ -2,9 +2,10 @@ import type { Metadata, Viewport } from 'next'
 import { Inter, Plus_Jakarta_Sans } from 'next/font/google'
 import type { ReactNode } from 'react'
 
+import { SiteEffects } from '@/components/effects/SiteEffects'
 import { SiteFooter } from '@/components/layout/SiteFooter'
 import { SiteHeader } from '@/components/layout/SiteHeader'
-import { getSiteSettings } from '@/lib/payload'
+import { getHomepage, getSiteSettings } from '@/lib/payload'
 import { fileUrl } from '@/lib/media'
 
 import './globals.css'
@@ -28,13 +29,16 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export const viewport: Viewport = { themeColor: '#102B49' }
 
-export default function FrontendLayout({ children }: { children: ReactNode }) {
+export default async function FrontendLayout({ children }: { children: ReactNode }) {
+  const fx = (await getHomepage()).effects
+  const cards = fx?.cardEffects !== false
   return (
-    <html lang="en-IN" className={`${jakarta.variable} ${inter.variable}`}>
+    <html lang="en-IN" className={`${jakarta.variable} ${inter.variable}`} data-fx-cards={cards ? 'on' : 'off'}>
       <body>
         <SiteHeader />
         <main id="main">{children}</main>
         <SiteFooter />
+        <SiteEffects cursor={fx?.customCursor !== false} cards={cards} />
       </body>
     </html>
   )

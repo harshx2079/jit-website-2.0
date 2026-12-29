@@ -28,4 +28,13 @@ const nextConfig: NextConfig = {
   },
 }
 
-export default withPayload(nextConfig, { devBundleServerPackages: false })
+const config = withPayload(nextConfig, { devBundleServerPackages: false })
+
+// Payload sends colour-scheme client-hint headers on every route. Critical-CH
+// makes browsers fetch each page twice (about 0.6s on mobile), and only the
+// admin uses the hint, so those headers are limited to /admin.
+const payloadHeaders = config.headers
+config.headers = async () =>
+  ((await payloadHeaders?.()) ?? []).map((rule) => (rule.source === '/:path*' ? { ...rule, source: '/admin/:path*' } : rule))
+
+export default config

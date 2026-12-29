@@ -3,6 +3,7 @@ import { Download } from 'lucide-react'
 import type { Homepage } from '@/payload-types'
 import { fileUrl } from '@/lib/media'
 
+import { Magnetic } from '../effects/Magnetic'
 import { Button, buttonClass } from '../ui/Button'
 import { Photo } from '../ui/Photo'
 import { Reveal, RevealItem } from '../ui/Reveal'
@@ -23,9 +24,11 @@ export function AdmissionsCta({ data }: { data: NonNullable<Homepage['admissions
             <SectionHeading id="admissions-heading" eyebrow={data.eyebrow} heading={data.heading} intro={data.body} invert size="display" />
             <RevealItem className="mt-9 flex flex-wrap gap-3">
               {data.applyCta?.url && (
-                <Button href={data.applyCta.url} newTab={data.applyCta.newTab}>
-                  {data.applyCta.label || 'Apply Online'}
-                </Button>
+                <Magnetic>
+                  <Button href={data.applyCta.url} newTab={data.applyCta.newTab}>
+                    {data.applyCta.label || 'Apply Online'}
+                  </Button>
+                </Magnetic>
               )}
               {prospectusUrl && (
                 <SmartLink href={prospectusUrl} newTab className={buttonClass('ghost-light')}>

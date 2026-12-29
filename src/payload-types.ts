@@ -1260,6 +1260,17 @@ export interface Homepage {
         }[]
       | null;
   };
+  effects?: {
+    particles?: boolean | null;
+    /**
+     * A dot and ring that follow the mouse, on computers only. Applies to every page.
+     */
+    customCursor?: boolean | null;
+    /**
+     * Applies to every page.
+     */
+    cardEffects?: boolean | null;
+  };
   meta?: {
     title?: string | null;
     description?: string | null;
@@ -1692,6 +1703,13 @@ export interface HomepageSelect<T extends boolean = true> {
               value?: T;
               id?: T;
             };
+      };
+  effects?:
+    | T
+    | {
+        particles?: T;
+        customCursor?: T;
+        cardEffects?: T;
       };
   meta?:
     | T

@@ -255,6 +255,33 @@ export const Homepage: GlobalConfig = {
           ],
         },
         {
+          label: 'Effects',
+          name: 'effects',
+          description: 'Decorative motion. Visitors who ask their device for reduced motion never see these, whatever is set here.',
+          fields: [
+            {
+              name: 'particles',
+              label: 'Enable particle effects in the hero',
+              type: 'checkbox',
+              defaultValue: true,
+            },
+            {
+              name: 'customCursor',
+              label: 'Enable custom cursor',
+              type: 'checkbox',
+              defaultValue: true,
+              admin: { description: 'A dot and ring that follow the mouse, on computers only. Applies to every page.' },
+            },
+            {
+              name: 'cardEffects',
+              label: 'Enable card spotlight, tilt and magnetic buttons',
+              type: 'checkbox',
+              defaultValue: true,
+              admin: { description: 'Applies to every page.' },
+            },
+          ],
+        },
+        {
           label: 'SEO',
           name: 'meta',
           fields: [

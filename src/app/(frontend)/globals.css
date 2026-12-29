@@ -184,6 +184,67 @@
   }
 }
 
+/* Menu items cascade in, one after another (index in --i). */
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+}
+@utility menu-stagger {
+  animation: menu-in 0.45s var(--ease-out-soft) both;
+  animation-delay: calc(var(--i, 0) * 35ms + 60ms);
+}
+
+/* Cards: a soft highlight that follows the cursor (--x/--y set by CardEffects). */
+@utility spotlight {
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.4s var(--ease-out-soft);
+    background: radial-gradient(360px circle at var(--x, 50%) var(--y, 50%), var(--spot, rgb(245 130 32 / 0.1)), transparent 45%);
+  }
+  &:hover::before {
+    opacity: 1;
+  }
+}
+@utility spotlight-light {
+  --spot: rgb(255 255 255 / 0.16);
+}
+
+/* Cards: a gentle 3D tilt towards the cursor (--rx/--ry set by CardEffects). */
+@utility tilt {
+  transform: perspective(900px) rotateX(var(--ry, 0deg)) rotateY(var(--rx, 0deg));
+  transition:
+    transform 0.6s var(--ease-out-soft),
+    translate 0.5s var(--ease-out-soft),
+    box-shadow 0.5s var(--ease-out-soft),
+    border-color 0.5s var(--ease-out-soft);
+  &[data-tilting] {
+    transition-duration: 0.12s, 0.5s, 0.5s, 0.5s;
+  }
+}
+
+/* While the custom cursor is showing, hide the system one (never over text fields). */
+html.custom-cursor,
+html.custom-cursor * {
+  cursor: none !important;
+}
+
+/* Hero headline words lift and warm slightly as the cursor nears (--p from 0 to 1). */
+.word-near {
+  translate: 0 calc(var(--p, 0) * -6px);
+  color: color-mix(in oklab, #ffb067 calc(var(--p, 0) * 75%), currentColor);
+  transition:
+    translate 0.45s var(--ease-out-soft),
+    color 0.45s var(--ease-out-soft);
+}
+
 /* A Tailwind utility (not plain CSS) so it also works with md: and other variants. */
 @utility no-scrollbar {
   scrollbar-width: none;

@@ -27,6 +27,76 @@ export function DepartmentsRail({ departments }: { departments: Department[] }) 
   const [canPrev, setCanPrev] = useState(false)
   const [canNext, setCanNext] = useState(false)
   const reduce = useReducedMotion()
+  const [inView, setInView] = useState<Set<number>>(() => new Set())
+  const drag = useRef({ active: false, moved: false, startX: 0, startLeft: 0, lastX: 0, lastT: 0, v: 0, raf: 0 })
+
+  // Cards that are only partly inside the rail are dimmed, so the fully visible set reads as the focus.
+  useEffect(() => {
+    const el = railRef.current
+    if (!el || !window.matchMedia('(min-width: 768px)').matches) return
+    const io = new IntersectionObserver(
+      (entries) =>
+        setInView((prev) => {
+          const next = new Set(prev)
+          for (const e of entries) {
+            const i = Number((e.target as HTMLElement).dataset.index)
+            if (e.intersectionRatio > 0.9) next.add(i)
+            else next.delete(i)
+          }
+          return next
+        }),
+      { root: el, threshold: [0, 0.9, 1] },
+    )
+    el.querySelectorAll('li').forEach((li) => io.observe(li))
+    return () => io.disconnect()
+  }, [departments.length])
+
+  // Drag to scroll with the mouse (touch and trackpads already scroll natively), with a little momentum.
+  const onPointerDown = (e: React.PointerEvent<HTMLUListElement>) => {
+    const el = railRef.current
+    if (!el || e.pointerType !== 'mouse' || e.button !== 0 || el.scrollWidth <= el.clientWidth) return
+    cancelAnimationFrame(drag.current.raf)
+    drag.current = { ...drag.current, active: true, moved: false, startX: e.clientX, startLeft: el.scrollLeft, lastX: e.clientX, lastT: performance.now(), v: 0 }
+  }
+  const onPointerMove = (e: React.PointerEvent<HTMLUListElement>) => {
+    const d = drag.current
+    const el = railRef.current
+    if (!d.active || !el) return
+    const dx = e.clientX - d.startX
+    if (!d.moved && Math.abs(dx) > 5) {
+      d.moved = true
+      el.setPointerCapture(e.pointerId)
+      el.style.scrollSnapType = 'none'
+      el.style.scrollBehavior = 'auto'
+      el.dataset.dragging = ''
+    }
+    if (!d.moved) return
+    const now = performance.now()
+    d.v = (e.clientX - d.lastX) / Math.max(1, now - d.lastT)
+    d.lastX = e.clientX
+    d.lastT = now
+    el.scrollLeft = d.startLeft - dx
+  }
+  const endDrag = () => {
+    const d = drag.current
+    const el = railRef.current
+    if (!d.active || !el) return
+    d.active = false
+    delete el.dataset.dragging
+    const release = () => {
+      el.style.scrollSnapType = ''
+      el.style.scrollBehavior = ''
+    }
+    if (!d.moved || reduce) return release()
+    let v = -d.v * 16
+    const step = () => {
+      el.scrollLeft += v
+      v *= 0.93
+      if (Math.abs(v) > 0.5) d.raf = requestAnimationFrame(step)
+      else release()
+    }
+    d.raf = requestAnimationFrame(step)
+  }
 
   const measure = useCallback(() => {
     const el = railRef.current
@@ -69,15 +139,33 @@ export function DepartmentsRail({ departments }: { departments: Department[] }) 
         <ArrowButton side="left" disabled={!canPrev} onClick={() => scrollBy(-1)} />
         <ul
           ref={railRef}
-          className="grid grid-cols-2 gap-3 sm:gap-4 md:no-scrollbar md:flex md:snap-x md:snap-mandatory md:overflow-x-auto md:scroll-smooth md:pb-1"
+          className="grid grid-cols-2 gap-3 sm:gap-4 md:no-scrollbar md:flex md:snap-x md:snap-mandatory md:overflow-x-auto md:scroll-smooth md:pb-1 md:[&:not([data-dragging])]:cursor-grab md:data-dragging:cursor-grabbing md:data-dragging:select-none"
           aria-label="Departments"
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={endDrag}
+          onPointerCancel={endDrag}
+          onLostPointerCapture={endDrag}
+          onDragStart={(e) => e.preventDefault()}
+          onClickCapture={(e) => {
+            // A drag should not also open the card it ended on.
+            if (drag.current.moved) {
+              e.preventDefault()
+              e.stopPropagation()
+              drag.current.moved = false
+            }
+          }}
         >
           {departments.map((d, i) => (
             <motion.li
               key={d.id}
-              className="md:w-[calc((100%-2rem)/3)] md:shrink-0 md:snap-start xl:w-[calc((100%-3rem)/4)]"
+              data-index={i}
+              className={cn(
+                'transition-opacity duration-500 md:w-[calc((100%-2rem)/3)] md:shrink-0 md:snap-start xl:w-[calc((100%-3rem)/4)]',
+                inView.size > 0 && !inView.has(i) && 'md:opacity-45',
+              )}
               initial={reduce ? false : { opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              {...(reduce ? { animate: { opacity: 1, y: 0 } } : { whileInView: { opacity: 1, y: 0 } })}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.8, ease, delay: Math.min(i, 4) * 0.08 }}
             >
@@ -110,7 +198,10 @@ function DepartmentCard({ d }: { d: Department }) {
   return (
     <SmartLink
       href={d.externalUrl || `/departments/${d.slug}`}
-      className="group relative flex aspect-[3/4] min-h-64 w-full flex-col overflow-hidden rounded-2xl border border-white/20 bg-navy-800 sm:aspect-[4/5] md:aspect-[5/7] md:min-h-72"
+      data-spotlight
+      data-tilt
+      data-cursor="View"
+      className="spotlight spotlight-light tilt group relative flex aspect-[3/4] min-h-64 w-full flex-col overflow-hidden rounded-2xl border border-white/20 bg-navy-800 sm:aspect-[4/5] md:aspect-[5/7] md:min-h-72"
     >
       {img ? (
         <Image
@@ -135,7 +226,7 @@ function DepartmentCard({ d }: { d: Department }) {
         {d.summary && (
           <span className="grid grid-rows-[0fr] transition-[grid-template-rows] duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:grid-rows-[1fr] group-focus-visible:grid-rows-[1fr]">
             <span className="overflow-hidden">
-              <span className="mt-2 line-clamp-3 block text-[0.8rem] leading-relaxed text-white/70">{d.summary}</span>
+              <span className="mt-2 line-clamp-2 block text-[0.8rem] leading-relaxed text-white/70">{d.summary}</span>
             </span>
           </span>
         )}

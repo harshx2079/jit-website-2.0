@@ -34,7 +34,10 @@ export function ProgramsSection({ data, programs }: { data: NonNullable<Homepage
               <RevealItem as="li" key={p.id}>
                 <SmartLink
                   href={p.url}
-                  className="group relative flex h-full items-center gap-4 overflow-hidden rounded-card border border-line bg-white p-5 pr-14 xl:p-6 xl:pr-14 transition-all duration-500 ease-[cubic-bezier(.22,1,.36,1)] hover:-translate-y-1 hover:border-orange/30 hover:shadow-lift"
+                  data-spotlight
+                  data-tilt
+                  data-cursor="Explore"
+                  className="spotlight tilt group relative flex h-full items-center gap-4 overflow-hidden rounded-card border border-line bg-white p-5 pr-14 xl:p-6 xl:pr-14 hover:-translate-y-1 hover:border-orange/30 hover:shadow-lift"
                 >
                   <span aria-hidden className="absolute inset-x-0 bottom-0 h-[3px] origin-left scale-x-0 bg-orange transition-transform duration-500 group-hover:scale-x-100" />
                   <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-orange-50 text-orange transition-colors duration-500 group-hover:bg-orange group-hover:text-white">

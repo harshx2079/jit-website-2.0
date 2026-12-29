@@ -34,7 +34,7 @@ export default async function HomePage() {
 
   return (
     <>
-      {home.hero && <Hero hero={home.hero} images={asImages(home.hero.images)} />}
+      {home.hero && <Hero hero={home.hero} images={asImages(home.hero.images)} particles={home.effects?.particles !== false} />}
       {home.quickLinks && <QuickLinks data={home.quickLinks} />}
       {home.about && <AboutSection data={home.about} />}
       {home.programs && <ProgramsSection data={home.programs} programs={programs} />}

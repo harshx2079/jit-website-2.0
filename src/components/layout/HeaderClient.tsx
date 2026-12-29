@@ -4,13 +4,14 @@ import { ArrowRight, ChevronDown, LayoutDashboard, Menu, Phone, Search, X } from
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import Image from 'next/image'
 import { usePathname, useRouter } from 'next/navigation'
-import { useEffect, useId, useRef, useState, type FormEvent } from 'react'
+import { useEffect, useId, useRef, useState, type CSSProperties, type FormEvent } from 'react'
 
 import type { Header, SiteSetting } from '@/payload-types'
 import { asImage } from '@/lib/media'
 import { cn, telHref } from '@/lib/utils'
 
 import { buttonClass } from '../ui/Button'
+import { Magnetic } from '../effects/Magnetic'
 import { SmartLink } from '../ui/SmartLink'
 import { Logo } from './Logo'
 
@@ -85,10 +86,12 @@ export function HeaderClient({ header, settings }: { header: Header; settings: S
               </a>
             )}
             {apply?.url && (
-              <SmartLink href={apply.url} newTab={apply.newTab} className={cn(buttonClass('primary', 'sm'), 'hidden whitespace-nowrap sm:inline-flex lg:h-11 lg:px-5')}>
-                {apply.label || 'Apply Online'}
-                <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
-              </SmartLink>
+              <Magnetic className="hidden sm:inline-flex">
+                <SmartLink href={apply.url} newTab={apply.newTab} className={cn(buttonClass('primary', 'sm'), 'whitespace-nowrap lg:h-11 lg:px-5')}>
+                  {apply.label || 'Apply Online'}
+                  <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
+                </SmartLink>
+              </Magnetic>
             )}
             <button
               type="button"
@@ -400,8 +403,8 @@ function DropdownPanel({ item }: { item: NavItem }) {
         </SmartLink>
       )}
       <ul>
-        {item.children!.map((c) => (
-          <li key={c.id ?? c.url}>
+        {item.children!.map((c, i) => (
+          <li key={c.id ?? c.url} className="menu-stagger" style={{ '--i': i } as CSSProperties}>
             <ChildLink child={c} />
           </li>
         ))}
@@ -445,7 +448,7 @@ function MegaPanel({ item }: { item: NavItem }) {
               {!key.startsWith('col-') && <p className="eyebrow mb-2 px-3.5 text-[0.7rem]">{key}</p>}
               <ul>
                 {list.map((c) => (
-                  <li key={c.id ?? c.url}>
+                  <li key={c.id ?? c.url} className="menu-stagger" style={{ '--i': children.indexOf(c) } as CSSProperties}>
                     <ChildLink child={c} />
                   </li>
                 ))}

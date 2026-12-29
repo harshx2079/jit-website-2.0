@@ -20,7 +20,8 @@ export function QuickLinks({ data }: { data: NonNullable<Homepage['quickLinks']>
               <SmartLink
                 href={l.url}
                 newTab={l.newTab}
-                className="group flex h-full items-center gap-3 px-4 py-4 transition-colors hover:bg-orange-50 lg:justify-center lg:px-3"
+                data-spotlight
+                className="spotlight group relative flex h-full items-center gap-3 px-4 py-4 transition-colors hover:bg-orange-50/60 lg:justify-center lg:px-3"
               >
                 <Icon name={l.icon} className="size-6 shrink-0 text-orange transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:scale-110" />
                 <span className="font-display text-[0.86rem] leading-tight font-semibold text-navy">{l.label}</span>
