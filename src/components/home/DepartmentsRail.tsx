@@ -110,7 +110,7 @@ function DepartmentCard({ d }: { d: Department }) {
   return (
     <SmartLink
       href={d.externalUrl || `/departments/${d.slug}`}
-      className="group relative block aspect-[3/4] overflow-hidden rounded-2xl border border-white/20 bg-navy-800 sm:aspect-[4/5] md:aspect-[5/7]"
+      className="group relative flex aspect-[3/4] min-h-64 w-full flex-col overflow-hidden rounded-2xl border border-white/20 bg-navy-800 sm:aspect-[4/5] md:aspect-[5/7] md:min-h-72"
     >
       {img ? (
         <Image
@@ -125,10 +125,11 @@ function DepartmentCard({ d }: { d: Department }) {
         <PhotoFallback className="absolute inset-0" />
       )}
       {!img && (
-        <Icon name={d.icon} fallback="cpu" className="absolute top-5 left-5 size-9 text-white/45" />
+        <Icon name={d.icon} fallback="cpu" className="relative mx-4 mt-4 size-9 shrink-0 text-white/45 sm:mx-5 sm:mt-5" />
       )}
       <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-navy-900 via-navy-900/45 to-transparent transition-opacity duration-500 group-hover:from-navy-900 group-hover:via-navy-900/70" />
-      <span className="absolute inset-x-0 bottom-0 flex flex-col p-4 sm:p-5">
+      {/* In normal flow under the icon, pushed to the bottom: long names grow the card instead of covering the icon. */}
+      <span className="relative mt-auto flex flex-col p-4 pt-3 sm:p-5 sm:pt-3">
         <span className="font-display text-lg font-extrabold tracking-tight text-white sm:text-xl">{d.shortName}</span>
         <span className="mt-0.5 text-[0.85rem] leading-snug text-white/85">{d.name}</span>
         {d.summary && (

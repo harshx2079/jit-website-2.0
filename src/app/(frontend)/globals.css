@@ -103,11 +103,12 @@
   }
 }
 
-.no-scrollbar {
+/* A Tailwind utility (not plain CSS) so it also works with md: and other variants. */
+@utility no-scrollbar {
   scrollbar-width: none;
-}
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 /* Rich text from the CMS */
