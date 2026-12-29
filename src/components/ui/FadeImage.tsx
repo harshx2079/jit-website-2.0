@@ -11,7 +11,7 @@ import { cn } from '@/lib/utils'
  * cache are shown sharp straight away. Reduced motion is handled by the global
  * rule that shortens all transitions.
  */
-export function FadeImage({ className, onLoad, ...props }: ImageProps) {
+export function FadeImage({ className, onLoad, alt, ...props }: ImageProps) {
   const [loaded, setLoaded] = useState(false)
   const ref = useCallback((img: HTMLImageElement | null) => {
     if (img?.complete && img.naturalWidth > 0) setLoaded(true)
@@ -19,6 +19,7 @@ export function FadeImage({ className, onLoad, ...props }: ImageProps) {
   return (
     <Image
       {...props}
+      alt={alt}
       ref={ref}
       onLoad={(e) => {
         setLoaded(true)

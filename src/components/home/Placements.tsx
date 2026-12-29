@@ -6,6 +6,7 @@ import { asImage } from '@/lib/media'
 import { cn } from '@/lib/utils'
 
 import { CountUp } from '../ui/CountUp'
+import { DrawLine } from '../ui/DrawLine'
 import { Icon } from '../ui/Icon'
 import { Photo } from '../ui/Photo'
 import { Reveal, RevealItem } from '../ui/Reveal'
@@ -53,8 +54,9 @@ export function Placements({ data }: { data: NonNullable<Homepage['placements']>
           {stats.length > 0 && (
             <RevealItem>
               <dl className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-card border border-line bg-line shadow-soft sm:grid-cols-4">
-                {stats.map((s) => (
+                {stats.map((s, i) => (
                   <div key={s.id ?? s.label} className="flex flex-col bg-white p-5">
+                    <DrawLine className="order-3 mt-3 w-8" delay={0.2 + i * 0.12} />
                     <dt className="order-2 mt-1 text-[0.8rem] leading-snug text-muted">{s.label}</dt>
                     <dd className="order-1 font-display text-[2rem] leading-none font-extrabold tracking-tight text-navy">
                       <CountUp value={s.value} />

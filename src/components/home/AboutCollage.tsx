@@ -36,6 +36,7 @@ export function AboutCollage({ images, videoUrl }: { images: Img[]; videoUrl?: s
               <button
                 type="button"
                 onClick={() => setOpen(true)}
+                data-cursor="Play"
                 aria-label="Play video about JIT"
                 className="absolute bottom-6 left-1/2 grid size-16 -translate-x-1/2 place-items-center rounded-full bg-white/90 text-navy shadow-lg backdrop-blur transition hover:scale-105 hover:bg-white"
               >
@@ -74,7 +75,7 @@ function Frame({
   return (
     <motion.figure
       initial={reduce ? false : { opacity: 0, y: 30, clipPath: 'inset(8% 8% 8% 8% round 22px)' }}
-      whileInView={{ opacity: 1, y: 0, clipPath: 'inset(0% 0% 0% 0% round 22px)' }}
+      {...{ [reduce ? 'animate' : 'whileInView']: { opacity: 1, y: 0, clipPath: 'inset(0% 0% 0% 0% round 22px)' } }}
       viewport={{ once: true, amount: 0.3 }}
       transition={{ duration: 1, ease, delay }}
       className={cn('group relative overflow-hidden rounded-[22px] bg-warm shadow-soft', className)}

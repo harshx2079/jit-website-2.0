@@ -49,8 +49,11 @@ export function CampusLife({ data }: { data: Data }) {
                     onMouseEnter={() => setActive(i)}
                     onFocus={() => setActive(i)}
                     onBlur={() => setActive(null)}
+                    data-spotlight
+                    data-tilt
+                    data-cursor="View"
                     className={cn(
-                      'group flex h-full flex-col items-center gap-2.5 rounded-card border border-line bg-white px-3 py-5 text-center shadow-soft transition-all duration-500 ease-[cubic-bezier(.22,1,.36,1)] hover:-translate-y-1 hover:border-orange/40 hover:shadow-lift',
+                      'spotlight tilt group relative flex h-full flex-col items-center gap-2.5 rounded-card border border-line bg-white px-3 py-5 text-center shadow-soft hover:-translate-y-1 hover:border-orange/40 hover:shadow-lift',
                       active === i && 'border-orange/40',
                     )}
                   >
@@ -72,10 +75,10 @@ export function CampusLife({ data }: { data: Data }) {
                   <motion.div
                     key={shown.id}
                     className="absolute inset-0"
-                    initial={{ opacity: 0, scale: 1.04 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.8, ease }}
+                    initial={reduce ? { opacity: 0 } : { clipPath: 'inset(0 0 0 100%)', scale: 1.06 }}
+                    animate={reduce ? { opacity: 1 } : { clipPath: 'inset(0 0 0 0%)', scale: 1 }}
+                    exit={reduce ? { opacity: 0 } : { opacity: 1, transition: { duration: 0.9 } }}
+                    transition={{ duration: 0.9, ease }}
                   >
                     <Image src={shown.url} alt={shown.alt || ''} fill sizes="(min-width:1024px) 48vw, 100vw" className="object-cover" style={{ objectPosition: focal(shown) }} />
                   </motion.div>

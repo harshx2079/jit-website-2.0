@@ -45,8 +45,17 @@ export function NewsEvents({ data, events }: { data: NonNullable<Homepage['news'
         <div className="mt-10 grid gap-8 lg:grid-cols-12">
           <Reveal className="lg:col-span-7">
             <RevealItem as="article" className="group relative">
-              <SmartLink href={`/events/${featured.slug}`} className="block">
-                <div className="overflow-hidden rounded-[22px]">
+              <SmartLink href={`/events/${featured.slug}`} className="block" data-cursor="Read">
+                <div className="relative overflow-hidden rounded-[22px]">
+                  <span
+                    aria-hidden
+                    className="absolute top-4 left-4 z-10 rounded-xl bg-white/95 px-3 py-2 text-center font-display leading-none text-navy shadow-lift backdrop-blur transition-all duration-500 ease-[cubic-bezier(.22,1,.36,1)] md:-translate-x-[calc(100%+1.5rem)] md:group-hover:translate-x-0"
+                  >
+                    <span className="block text-xl font-extrabold">{new Date(featured.date).getDate()}</span>
+                    <span className="mt-1 block text-[0.65rem] font-bold tracking-[0.14em] text-orange-600 uppercase">
+                      {new Date(featured.date).toLocaleString('en-IN', { month: 'short' })}
+                    </span>
+                  </span>
                   <Photo
                     media={featured.image}
                     sizes="(min-width:1024px) 56vw, 100vw"
@@ -71,7 +80,7 @@ export function NewsEvents({ data, events }: { data: NonNullable<Homepage['news'
             <Reveal as="ul" className="flex flex-col divide-y divide-line lg:col-span-5" stagger={0.1}>
               {rest.map((e) => (
                 <RevealItem as="li" key={e.id} className="py-5 first:pt-0">
-                  <SmartLink href={`/events/${e.slug}`} className="group grid grid-cols-[112px_1fr] gap-5 sm:grid-cols-[150px_1fr]">
+                  <SmartLink href={`/events/${e.slug}`} data-cursor="Read" className="group grid grid-cols-[112px_1fr] gap-5 sm:grid-cols-[150px_1fr]">
                     <div className="overflow-hidden rounded-xl">
                       <Photo
                         media={e.image}

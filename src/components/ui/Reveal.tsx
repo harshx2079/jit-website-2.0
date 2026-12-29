@@ -6,8 +6,8 @@ import type { ReactNode } from 'react'
 const ease = [0.22, 1, 0.36, 1] as const
 
 export const fadeUp: Variants = {
-  hidden: { opacity: 0, y: 24 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.7, ease } },
+  hidden: { opacity: 0, y: 28, filter: 'blur(6px)' },
+  show: { opacity: 1, y: 0, filter: 'blur(0px)', transition: { duration: 0.8, ease } },
 }
 
 type Props = {
@@ -23,15 +23,11 @@ type Props = {
 export function Reveal({ children, className, delay = 0, stagger = 0.08, as = 'div', amount = 0.25 }: Props) {
   const reduce = useReducedMotion()
   const Cmp = motion[as]
-  if (reduce) {
-    const Static = as
-    return <Static className={className}>{children}</Static>
-  }
+  // Same element whether or not motion is reduced, so server and client markup match.
   return (
     <Cmp
       className={className}
-      initial="hidden"
-      whileInView="show"
+      {...(reduce ? { initial: false, animate: 'show' } : { initial: 'hidden', whileInView: 'show' })}
       viewport={{ once: true, amount }}
       variants={{ hidden: {}, show: { transition: { staggerChildren: stagger, delayChildren: delay } } }}
     >
